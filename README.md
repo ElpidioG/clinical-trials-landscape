@@ -1,31 +1,31 @@
-# South Florida Home Values
+# Clinical Trials Landscape
 
-How home values in Miami, Fort Lauderdale and West Palm Beach changed over 25 years, compared with the US.
+What diseases are being studied, by whom, and how that changed over 20 years of ClinicalTrials.gov.
 
-**Status:** in progress · Level 1 · pandas basics · Project 3 of 10 in my [data analysis portfolio](https://github.com/ElpidioG/DataAnalysis)
+**Status:** in progress · Level 1 · pandas and charts · Project 3 of 10 in my [data analysis portfolio](https://github.com/ElpidioG/DataAnalysis)
 
 ## Business questions
 
-1. How have typical home values in South Florida changed since 2000?
-2. How does South Florida compare with the US average?
-3. Which ZIP codes grew the fastest in the last 5 years?
-4. How big were the 2008 drop and the post-2020 jump?
+1. Which conditions have the most clinical trials?
+2. How are trials split by phase, and how many reach Phase 3?
+3. Who sponsors trials: industry, universities or government?
+4. How did trial registrations change over time (for example during COVID-19)?
 
 ## Features
 
-- [ ] Download the Zillow Home Value Index (ZHVI) CSV by metro and by ZIP code
-- [ ] Reshape the data from wide to long format with `melt`
-- [ ] Filter to Miami-Fort Lauderdale-West Palm Beach and the US
-- [ ] Line chart of home values over time with key events marked
-- [ ] Year-over-year % change
-- [ ] Top 10 fastest-growing ZIP codes in Miami-Dade and Broward
+- [ ] Download a set of studies from ClinicalTrials.gov as CSV (for example, all interventional studies since 2005)
+- [ ] Clean phase, status and date columns
+- [ ] Top 20 conditions bar chart
+- [ ] Trials by phase and by sponsor type
+- [ ] Trials started per year, with 2020 highlighted
+- [ ] Share of trials that were completed vs terminated or withdrawn
 - [ ] Summary of findings
 
 ## Dataset
 
-- **Name:** [Zillow Home Value Index (ZHVI)](https://www.zillow.com/research/data/)
-- **Source:** Zillow Research
-- **What's in it:** Monthly typical home values by metro, city and ZIP code
+- **Name:** [ClinicalTrials.gov](https://clinicaltrials.gov/)
+- **Source:** US National Library of Medicine
+- **What's in it:** Registry of clinical studies worldwide, downloadable as CSV
 - The raw data is not committed to this repo. See [`data/README.md`](data/README.md) for how to download it.
 
 ## Tech stack
@@ -33,15 +33,16 @@ How home values in Miami, Fort Lauderdale and West Palm Beach changed over 25 ye
 - Python 3
 - pandas
 - matplotlib
+- seaborn
 - Jupyter
 
-**Concepts:** Wide vs long data (`melt`), time series, percent change, rolling averages
+**Concepts:** Cleaning categorical data, `value_counts`, time trends, stacked bar charts
 
 ## Run locally
 
 ```bash
-git clone https://github.com/ElpidioG/south-florida-home-values.git
-cd south-florida-home-values
+git clone https://github.com/ElpidioG/clinical-trials-landscape.git
+cd clinical-trials-landscape
 pip install -r requirements.txt
 # download the dataset into data/ (see data/README.md)
 jupyter notebook notebooks/analysis.ipynb
@@ -50,7 +51,7 @@ jupyter notebook notebooks/analysis.ipynb
 ## Project structure
 
 ```
-south-florida-home-values/
+clinical-trials-landscape/
 ├── data/               # raw data (downloaded, not committed)
 ├── notebooks/
 │   └── analysis.ipynb  # the full analysis, step by step
